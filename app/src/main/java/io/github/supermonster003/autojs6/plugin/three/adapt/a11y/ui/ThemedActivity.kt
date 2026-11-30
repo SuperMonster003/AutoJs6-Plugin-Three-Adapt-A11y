@@ -7,6 +7,7 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.radiobutton.MaterialRadioButton
+import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -52,10 +53,27 @@ internal abstract class ThemedActivity : AppCompatActivity() {
     private var appearanceGeneration = 0
     private var interacted = false
     protected open fun hasUnconfirmedDialog(): Boolean = false
+    private val processConfiguration = object : ComponentCallbacks {
+        /**
+         * The process can get its new night mode after a screen was recreated for it, with no further
+         * callback to the screen.
+         */
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            if (!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return
+            if (!recreateRequested && !hasUnconfirmedDialog() && appearanceChanged()) {
+                recreateRequested = true
+                recreate()
+            }
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() = Unit
+    }
     override fun onUserInteraction() { interacted = true; super.onUserInteraction() }
 
     override fun attachBaseContext(newBase: Context) {
         systemContext = newBase
+        ApplicationNightModeSync.sync(newBase)
         val configured = AppConfiguration.wrap(newBase)
         // Keep AppCompat dialogs on the same explicit app night mode as the wrapped resources.
         delegate.localNightMode = if (configured.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
@@ -86,7 +104,7 @@ internal abstract class ThemedActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         interacted = false
-        if (!recreateRequested && !hasUnconfirmedDialog() && AppConfiguration.appearanceSignature(systemContext) != appliedAppearance) {
+        if (!recreateRequested && !hasUnconfirmedDialog() && appearanceChanged()) {
             recreateRequested = true
             recreate()
             return
@@ -94,8 +112,8 @@ internal abstract class ThemedActivity : AppCompatActivity() {
         val expected = ++appearanceGeneration
         io.github.supermonster003.autojs6.plugin.three.adapt.a11y.host.HostSettingsClient.refresh(applicationContext) { next ->
             if (expected != appearanceGeneration || isFinishing || isDestroyed) return@refresh
-            io.github.supermonster003.autojs6.plugin.three.adapt.a11y.host.HostSettingsClient.publish(next)
-            if (!interacted && !hasUnconfirmedDialog() && !recreateRequested && AppConfiguration.appearanceSignature(systemContext) != appliedAppearance) {
+            io.github.supermonster003.autojs6.plugin.three.adapt.a11y.host.HostSettingsClient.accept(applicationContext, next)
+            if (!interacted && !hasUnconfirmedDialog() && !recreateRequested && appearanceChanged()) {
                 recreateRequested = true
                 recreate()
             }
@@ -103,6 +121,29 @@ internal abstract class ThemedActivity : AppCompatActivity() {
     }
 
     override fun onPause() { appearanceGeneration++; super.onPause() }
+
+    /**
+     * A process started under a recorded night mode sees that mode as the system's, so AutoJs6
+     * beginning to follow the system looks like no change until the new mode is recorded.
+     */
+    private fun appearanceChanged(): Boolean =
+        AppConfiguration.appearanceSignature(systemContext) != appliedAppearance || ApplicationNightModeSync.pending(this)
+
+    override fun onStart() {
+        super.onStart()
+        applicationContext.registerComponentCallbacks(processConfiguration)
+    }
+
+    override fun onStop() {
+        applicationContext.unregisterComponentCallbacks(processConfiguration)
+        super.onStop()
+    }
+
+    /** A changed appearance reaches the system before the relaunch, so both land together. */
+    override fun recreate() {
+        ApplicationNightModeSync.sync(this)
+        super.recreate()
+    }
 
     /* Screen scaffolding. */
 

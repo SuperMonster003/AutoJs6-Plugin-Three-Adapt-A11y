@@ -2,6 +2,7 @@ package io.github.supermonster003.autojs6.plugin.three.adapt.a11y.ui
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.LocaleList
 import io.github.supermonster003.autojs6.plugin.three.adapt.a11y.host.HostAvailability
 import io.github.supermonster003.autojs6.plugin.three.adapt.a11y.host.HostSettingsClient
@@ -30,7 +31,9 @@ internal object AppConfiguration {
         val resolved = resolve(base)
         val snapshot = resolved.host?.snapshot
         val configuration = Configuration(base.resources.configuration)
-        val systemDark = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        // The system's night mode is the one of the process: while a recorded mode is being replaced,
+        // the configuration of an Activity can still carry the old one.
+        val systemDark = Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         val dark = SettingsPolicy.resolveDark(resolved.settings.darkMode, snapshot?.darkModePolicy, systemDark, snapshot?.darkModeActive)
         configuration.uiMode = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or
             if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
@@ -57,7 +60,7 @@ internal object AppConfiguration {
         val system = context.resources.configuration
         val language = SettingsPolicy.resolveLanguageTag(settings.language, host?.resolvedLanguageTag) ?: system.locales[0].toLanguageTag()
         val dark = SettingsPolicy.resolveDark(settings.darkMode, host?.darkModePolicy,
-            system.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES, host?.darkModeActive)
+            Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES, host?.darkModeActive)
         val seed = SettingsPolicy.resolveThemeSeed(settings.themeColor, host?.themeColorPrimary, settings.customThemeColor)
         val accent = if (settings.themeColor == io.github.supermonster003.autojs6.plugin.three.adapt.a11y.settings.AppThemeColor.FOLLOW_AUTOJS6)
             host?.themeColorAccent ?: seed else seed
