@@ -149,7 +149,7 @@ The research note covers AutoJs6 #289, #382, #432, #463, #520, and #521, GKD `47
 
 ### Release History
 
-#### v1.4.4 - 2026/12/03
+#### v1.4.4 - 2026/12/04
 
 ##### Fix
 

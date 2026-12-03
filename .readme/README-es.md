@@ -149,7 +149,7 @@ La nota de investigación cubre AutoJs6 #289, #382, #432, #463, #520 y #521, GKD
 
 ### Historial de versiones
 
-#### v1.4.4 - 2026/12/03
+#### v1.4.4 - 2026/12/04
 
 ##### Corrección
 
