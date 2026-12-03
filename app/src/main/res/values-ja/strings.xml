@@ -6,8 +6,6 @@
     <string name="a11y_advanced_protection_title">高度な保護</string>
     <string name="a11y_advanced_protection_unknown">取得不可</string>
     <string name="about_developer_summary">GitHub の開発者ページを開きます</string>
-    <string name="about_feedback">フィードバックと問題報告</string>
-    <string name="about_feedback_summary">GitHub で問題を報告したり改善を提案したりできます</string>
     <string name="about_license">オープンソースライセンス</string>
     <string name="about_license_summary">Mozilla Public License 2.0</string>
     <string name="about_package_name">パッケージ名</string>

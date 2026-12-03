@@ -20,8 +20,8 @@ import io.github.supermonster003.autojs6.plugin.three.adapt.a11y.ui.ThemedActivi
 
 /**
  * About screen reached from the settings: the application identity with its version, package and
- * license, then the developer, project page and feedback links. Values are copyable, links open in
- * the browser.
+ * license, then the developer and project page links. Values are copyable, links open in the
+ * browser.
  */
 internal class AboutActivity : ThemedActivity() {
 
@@ -48,8 +48,6 @@ internal class AboutActivity : ThemedActivity() {
             addView(linkRow(R.string.plugin_author, getString(R.string.about_developer_summary), R.drawable.ic_person, DEVELOPER_URL))
             addView(divider(56))
             addView(linkRow(R.string.about_project_page, ThreeAdaptA11yContract.PROJECT_URL, R.drawable.ic_code, ThreeAdaptA11yContract.PROJECT_URL))
-            addView(divider(56))
-            addView(linkRow(R.string.about_feedback, getString(R.string.about_feedback_summary), R.drawable.ic_bug_report, ISSUES_URL))
         })
     }
 
@@ -122,7 +120,6 @@ internal class AboutActivity : ThemedActivity() {
 
     private companion object {
         const val DEVELOPER_URL = "https://github.com/SuperMonster003"
-        const val ISSUES_URL = "${ThreeAdaptA11yContract.PROJECT_URL}/issues"
         const val LICENSE_URL = "${ThreeAdaptA11yContract.PROJECT_URL}/blob/master/LICENSE"
     }
 }

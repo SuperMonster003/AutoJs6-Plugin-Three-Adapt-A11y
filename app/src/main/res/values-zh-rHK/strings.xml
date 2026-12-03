@@ -6,8 +6,6 @@
     <string name="a11y_advanced_protection_title">進階保護</string>
     <string name="a11y_advanced_protection_unknown">無法讀取</string>
     <string name="about_developer_summary">開啟 GitHub 上的開發者頁面</string>
-    <string name="about_feedback">意見回饋與問題</string>
-    <string name="about_feedback_summary">在 GitHub 上報告問題或提出改進建議</string>
     <string name="about_license">開源許可證</string>
     <string name="about_license_summary">Mozilla 公共許可證 2.0</string>
     <string name="about_package_name">套件名稱</string>

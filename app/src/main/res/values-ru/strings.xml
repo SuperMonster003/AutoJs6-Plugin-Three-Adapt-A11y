@@ -6,8 +6,6 @@
     <string name="a11y_advanced_protection_title">Расширенная защита</string>
     <string name="a11y_advanced_protection_unknown">Недоступно</string>
     <string name="about_developer_summary">Открыть страницу разработчика на GitHub</string>
-    <string name="about_feedback">Обратная связь и проблемы</string>
-    <string name="about_feedback_summary">Сообщить о проблеме или предложить улучшение на GitHub</string>
     <string name="about_license">Лицензия открытого исходного кода</string>
     <string name="about_license_summary">Mozilla Public License 2.0</string>
     <string name="about_package_name">Имя пакета</string>

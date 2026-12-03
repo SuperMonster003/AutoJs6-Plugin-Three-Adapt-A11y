@@ -6,8 +6,6 @@
     <string name="a11y_advanced_protection_title">高级保护</string>
     <string name="a11y_advanced_protection_unknown">无法读取</string>
     <string name="about_developer_summary">打开 GitHub 上的开发者页面</string>
-    <string name="about_feedback">反馈与问题</string>
-    <string name="about_feedback_summary">在 GitHub 上报告问题或提出改进建议</string>
     <string name="about_license">开源许可证</string>
     <string name="about_license_summary">Mozilla 公共许可证 2.0</string>
     <string name="about_package_name">包名</string>
